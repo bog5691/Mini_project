@@ -1,0 +1,5 @@
+# E8 ablation: smaller input
+name: efficientnet_b0_coral_160
+backbone: efficientnet_b0
+head: coral
+image_size: 160

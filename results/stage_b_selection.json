@@ -1,0 +1,11 @@
+{
+  "mean_val_qwk": {
+    "efficientnet_b0_coral": 0.810728034052771,
+    "mobilenetv3_small_100_coral": 0.776477052965633,
+    "resnet18_coral": 0.7737131068179359,
+    "efficientnet_b0_soft": 0.7381742641430206,
+    "resnet18_soft": 0.7338638731565312,
+    "mobilenetv3_small_100_soft": 0.7097049105703372
+  },
+  "selected": "efficientnet_b0_coral"
+}

@@ -1,0 +1,153 @@
+{
+  "config": {
+    "experiment": "efficientnet_b0_coral",
+    "members": 5,
+    "backbone": "efficientnet_b0",
+    "head": "coral",
+    "dropout": 0.3,
+    "image_size": 224,
+    "mean": 0.5984616836041692,
+    "std": 0.15947112361693175,
+    "class_names": [
+      "functional",
+      "possibly functional",
+      "possibly defective",
+      "defective"
+    ]
+  },
+  "split_sizes": {
+    "train": 1838,
+    "val": 262,
+    "calib": 262,
+    "test": 262
+  },
+  "held_out_cells": 262,
+  "metrics": [
+    {
+      "name": "Accuracy (4 levels)",
+      "cross_validation": {
+        "mean": 0.778460923300618,
+        "std": 0.017125014647660718,
+        "source": "reports/e3_runs.csv, column accuracy, {'experiment': 'ensemble + T'}"
+      },
+      "held_out": 0.7862595419847328
+    },
+    {
+      "name": "QWK",
+      "cross_validation": {
+        "mean": 0.8078197302513553,
+        "std": 0.017938607658114145,
+        "source": "reports/e3_runs.csv, column qwk, {'experiment': 'ensemble + T'}"
+      },
+      "held_out": 0.839073450521869
+    },
+    {
+      "name": "AUC, level 2 or 3",
+      "cross_validation": {
+        "mean": 0.9381629630804968,
+        "std": 0.009064906649098805,
+        "source": "reports/e3_runs.csv, column binary_auc, {'experiment': 'ensemble + T'}"
+      },
+      "held_out": 0.9409891598915988
+    },
+    {
+      "name": "Recall of level 0",
+      "cross_validation": {
+        "mean": 0.9328016251934318,
+        "std": 0.011589745664616903,
+        "source": "results/runs/, efficientnet_b0_coral and efficientnet_b0_coral_member1 to _member4, seed*_fold*/preds.npz, ensemble + T"
+      },
+      "held_out": 0.9403973509933775
+    },
+    {
+      "name": "Recall of level 1",
+      "cross_validation": {
+        "mean": 0.22711864406779664,
+        "std": 0.06952990140976843,
+        "source": "results/runs/, efficientnet_b0_coral and efficientnet_b0_coral_member1 to _member4, seed*_fold*/preds.npz, ensemble + T"
+      },
+      "held_out": 0.2413793103448276
+    },
+    {
+      "name": "Recall of level 2",
+      "cross_validation": {
+        "mean": 0.13838383838383836,
+        "std": 0.08668232471127238,
+        "source": "results/runs/, efficientnet_b0_coral and efficientnet_b0_coral_member1 to _member4, seed*_fold*/preds.npz, ensemble + T"
+      },
+      "held_out": 0.0
+    },
+    {
+      "name": "Recall of level 3",
+      "cross_validation": {
+        "mean": 0.7752913752913754,
+        "std": 0.03773879713017087,
+        "source": "results/runs/, efficientnet_b0_coral and efficientnet_b0_coral_member1 to _member4, seed*_fold*/preds.npz, ensemble + T"
+      },
+      "held_out": 0.8028169014084507
+    },
+    {
+      "name": "ECE",
+      "cross_validation": {
+        "mean": 0.046118414787562886,
+        "std": 0.008925476373223383,
+        "source": "reports/e3_runs.csv, column ece, {'experiment': 'ensemble + T'}"
+      },
+      "held_out": 0.048930766734273816
+    },
+    {
+      "name": "Coverage, 90% sets",
+      "cross_validation": {
+        "mean": 0.9019309342057434,
+        "std": 0.012799591003127832,
+        "source": "reports/e4_runs.csv, column coverage, {'alpha': 0.1, 'model': 'ensemble + T', 'method': 'ordinal'}"
+      },
+      "held_out": 0.9122137404580153
+    },
+    {
+      "name": "Coverage, 95% sets",
+      "cross_validation": {
+        "mean": 0.9557930449533505,
+        "std": 0.012163396441117438,
+        "source": "reports/e4_runs.csv, column coverage, {'alpha': 0.05, 'model': 'ensemble + T', 'method': 'ordinal'}"
+      },
+      "held_out": 0.9427480916030534
+    },
+    {
+      "name": "Coverage of level 1, 90% sets",
+      "cross_validation": {
+        "mean": 0.7062146892655367,
+        "std": 0.07863349125952285,
+        "source": "reports/e4_runs.csv, column coverage_level1, {'alpha': 0.1, 'model': 'ensemble + T', 'method': 'ordinal'}"
+      },
+      "held_out": null
+    },
+    {
+      "name": "Coverage of level 2, 90% sets",
+      "cross_validation": {
+        "mean": 0.5037518037518037,
+        "std": 0.09495117102191841,
+        "source": "reports/e4_runs.csv, column coverage_level2, {'alpha': 0.1, 'model': 'ensemble + T', 'method': 'ordinal'}"
+      },
+      "held_out": null
+    },
+    {
+      "name": "Rule R4 (miss 10%): damaged modules missed",
+      "cross_validation": {
+        "mean": 0.09714999413801352,
+        "std": 0.05620639422546971,
+        "source": "reports/e7_runs.csv, column missed_severe, {'rule': 'R4 most suspicious cell', 'setting': 'miss 10%'}"
+      },
+      "held_out": null
+    },
+    {
+      "name": "Rule R4 (miss 10%): healthy modules flagged",
+      "cross_validation": {
+        "mean": 0.40531172357217865,
+        "std": 0.2765582669669512,
+        "source": "reports/e7_runs.csv, column false_alarm, {'rule': 'R4 most suspicious cell', 'setting': 'miss 10%'}"
+      },
+      "held_out": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+name: e0_resnet18_reg
+backbone: resnet18
+head: reg
+pretrained: true
+image_size: 224
+dropout: 0.3
+lr: 0.0003
+weight_decay: 0.0001
+epochs: 30
+batch_size: 32
+patience: 7
+seeds:
+- 0
+folds:
+- 0
+- 1
+- 2
+- 3
+- 4

@@ -1,0 +1,3 @@
+name: resnet18_ce_ls
+backbone: resnet18
+head: ce_ls

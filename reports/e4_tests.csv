@@ -1,0 +1,13 @@
+alpha,metric,A,B,A-B,p,p (Holm)
+0.1,set_size,ensemble + T ordinal,ensemble + T lac,-0.013622197988610196,0.7844790985777204,1.0
+0.1,coverage,ensemble + T ordinal,ensemble + T lac,-0.0074969102144674706,0.33753530686389366,1.0
+0.1,set_size,ensemble + T ordinal,ensemble + T aps,0.0036883557494244395,0.9261706579481458,1.0
+0.1,coverage,ensemble + T ordinal,ensemble + T aps,-0.004697685690052111,0.5270615708905803,1.0
+0.1,set_size,ensemble + T ordinal,single + T ordinal,-0.111014661335272,0.07984980849825596,0.9581977019790715
+0.1,coverage,ensemble + T ordinal,single + T ordinal,0.0016515206591542376,0.881211311772398,1.0
+0.05,set_size,ensemble + T ordinal,ensemble + T lac,0.03580031503695629,0.540023726546657,1.0
+0.05,coverage,ensemble + T ordinal,ensemble + T lac,0.00139755240518602,0.7543143124557765,1.0
+0.05,set_size,ensemble + T ordinal,ensemble + T aps,0.0016537016842360567,0.9751846628860757,1.0
+0.05,coverage,ensemble + T ordinal,ensemble + T aps,0.0006349206349206475,0.8531197322248584,1.0
+0.05,set_size,ensemble + T ordinal,single + T ordinal,-0.1454986065673088,0.12063412274811448,1.0
+0.05,coverage,ensemble + T ordinal,single + T ordinal,0.002154610444686796,0.7709407409380197,1.0

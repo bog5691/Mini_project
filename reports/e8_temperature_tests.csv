@@ -1,0 +1,9 @@
+alpha,metric,A,B,A-B,p,p (Holm)
+0.1,coverage,ensemble + T,ensemble,0.00038095238095237814,0.8062508111068556,1.0
+0.1,set_size,ensemble + T,ensemble,-0.0016520053313946311,0.8608534492599996,1.0
+0.1,coverage,single + T,single,0.0,1.0,1.0
+0.1,set_size,single + T,single,0.0,1.0,1.0
+0.05,coverage,ensemble + T,ensemble,0.0003811947170725786,0.5815189935786167,1.0
+0.05,set_size,ensemble + T,ensemble,0.00431382527565735,0.7031404247618331,1.0
+0.05,coverage,single + T,single,0.0,1.0,1.0
+0.05,set_size,single + T,single,0.0,1.0,1.0

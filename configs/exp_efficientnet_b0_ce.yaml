@@ -1,0 +1,3 @@
+name: efficientnet_b0_ce
+backbone: efficientnet_b0
+head: ce

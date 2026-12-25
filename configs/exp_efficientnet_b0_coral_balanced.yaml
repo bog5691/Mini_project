@@ -1,0 +1,5 @@
+# E8 ablation: every level is drawn equally often during training
+name: efficientnet_b0_coral_balanced
+backbone: efficientnet_b0
+head: coral
+balanced_sampler: true

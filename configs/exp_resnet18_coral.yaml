@@ -1,0 +1,3 @@
+name: resnet18_coral
+backbone: resnet18
+head: coral

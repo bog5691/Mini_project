@@ -1,0 +1,5 @@
+case,mosaics,mean difference,worst mosaic
+plain mosaic,20,0.0,0.0
+"dark border, automatic crop",20,4.276700157407407,4.672327222222222
+"dark border, no crop",20,54.416337018518526,56.723722037037035
+"tilted, 4 corners given",20,1.348490675925926,1.46628

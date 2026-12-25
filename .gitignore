@@ -1,0 +1,26 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.claude/
+
+# Dataset: cloned separately, never committed (CC BY-NC-SA 4.0)
+data/
+
+# Run outputs: predictions, metrics and settings are kept, so that every table can be
+# rebuilt without a GPU. Trained weights are not.
+results/*
+!results/.gitkeep
+# Splits are kept so that every experiment uses identical ones.
+!results/splits/
+!results/runs/
+weights.pt
+# Small summaries that the reports are built from.
+!results/*.json
+
+# App model: rebuilt with scripts/export_bundle.py
+bundle/
+
+# Upload package for Colab
+colab_package.zip

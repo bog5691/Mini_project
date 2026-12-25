@@ -1,0 +1,15 @@
+# Shared defaults (SPEC Sections 6 and 7). Experiment files override these.
+backbone: resnet18
+head: reg
+pretrained: true
+image_size: 224
+dropout: 0.3
+
+lr: 0.0003
+weight_decay: 0.0001
+epochs: 30
+batch_size: 32
+patience: 7        # early stopping on validation QWK
+
+seeds: [0]         # each seed selects a set of splits and seeds the training
+folds: [0, 1, 2, 3, 4]

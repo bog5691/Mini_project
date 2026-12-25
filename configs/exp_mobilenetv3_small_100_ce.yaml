@@ -1,0 +1,3 @@
+name: mobilenetv3_small_100_ce
+backbone: mobilenetv3_small_100
+head: ce

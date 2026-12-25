@@ -1,0 +1,2 @@
+experiment,runs,val_qwk,accuracy,macro_f1,qwk,mae,binary_accuracy,binary_f1,binary_auc,recall_level0,recall_level1,recall_level2,recall_level3
+e0_resnet18_reg,5,0.751 +/- 0.027,0.594 +/- 0.027,0.437 +/- 0.031,0.691 +/- 0.027,0.544 +/- 0.029,0.852 +/- 0.012,0.719 +/- 0.034,0.906 +/- 0.014,0.719 +/- 0.026,0.481 +/- 0.050,0.160 +/- 0.092,0.442 +/- 0.061

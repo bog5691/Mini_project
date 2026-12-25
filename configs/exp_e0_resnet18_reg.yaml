@@ -1,0 +1,4 @@
+# E0: baseline, ResNet-18 with MSE regression, 5 folds x 1 seed.
+name: e0_resnet18_reg
+backbone: resnet18
+head: reg

@@ -1,0 +1,13 @@
+review_rate,metric,A,B,A-B,p,p (Holm)
+0.1,kept_accuracy,ensemble + T entropy,ensemble + T max_prob,-0.0005649717514124353,0.6673846741639157,1.0
+0.1,kept_qwk,ensemble + T entropy,ensemble + T max_prob,-0.0011630448701542468,0.5506788920522483,1.0
+0.1,kept_accuracy,ensemble + T max_prob,single + T max_prob,0.016070937996440555,0.21510466845699477,1.0
+0.1,kept_qwk,ensemble + T max_prob,single + T max_prob,0.01879164762919901,0.04085901619933012,0.4494491781926313
+0.2,kept_accuracy,ensemble + T entropy,ensemble + T max_prob,-0.0011114899420388606,0.4687933395398391,1.0
+0.2,kept_qwk,ensemble + T entropy,ensemble + T max_prob,-3.662666308130724e-05,0.9871504494448553,1.0
+0.2,kept_accuracy,ensemble + T max_prob,single + T max_prob,0.010322006288593389,0.16686788933360705,1.0
+0.2,kept_qwk,ensemble + T max_prob,single + T max_prob,0.017476970821958825,0.033943360221521036,0.40732032265825246
+0.3,kept_accuracy,ensemble + T entropy,ensemble + T max_prob,-1.4802973661668754e-17,0.9999999999999875,1.0
+0.3,kept_qwk,ensemble + T entropy,ensemble + T max_prob,-7.37744820363817e-05,0.8997107382434353,1.0
+0.3,kept_accuracy,ensemble + T max_prob,single + T max_prob,0.012715712988192563,0.152731598090619,1.0
+0.3,kept_qwk,ensemble + T max_prob,single + T max_prob,0.01561595115850009,0.12448013088510172,1.0

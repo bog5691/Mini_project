@@ -1,0 +1,3 @@
+name: mobilenetv3_small_100_coral
+backbone: mobilenetv3_small_100
+head: coral

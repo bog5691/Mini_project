@@ -1,0 +1,15 @@
+metric,A,B,A-B,p,p (Holm)
+missed_severe,"R1 any severe set, alpha 0.05",R3 predicted level,-0.008622715118466774,0.1129981365839887,0.7354976093222627
+false_alarm,"R1 any severe set, alpha 0.05",R3 predicted level,0.09957557998416021,0.08737082921932549,0.7354976093222627
+missed_severe,"R1 any severe set, alpha 0.10",R3 predicted level,-0.008622715118466774,0.1129981365839887,0.7354976093222627
+false_alarm,"R1 any severe set, alpha 0.10",R3 predicted level,0.09957557998416021,0.08737082921932549,0.7354976093222627
+missed_severe,"R2 uncertain share, alpha 0.05",R3 predicted level,0.07901252929576986,0.09835610103080836,0.7354976093222627
+false_alarm,"R2 uncertain share, alpha 0.05",R3 predicted level,0.02432150861574182,0.7017384847055843,1.0
+missed_severe,"R2 uncertain share, alpha 0.10",R3 predicted level,0.08697510355589202,0.17248549792176104,0.7354976093222627
+false_alarm,"R2 uncertain share, alpha 0.10",R3 predicted level,-0.0029019163198315805,0.967810922062845,1.0
+missed_severe,"R4 most suspicious cell, miss 10%",R3 predicted level,0.08852727901954674,0.025281931065093903,0.27810124171603295
+false_alarm,"R4 most suspicious cell, miss 10%",R3 predicted level,-0.49511269644366124,0.011316639967178953,0.13579967960614744
+missed_severe,"R4 most suspicious cell, miss 20%",R3 predicted level,0.20251401888842172,0.0019265799636530888,0.025045539527490154
+false_alarm,"R4 most suspicious cell, miss 20%",R3 predicted level,-0.8384232058650264,2.629071212116897e-07,3.6806996969636558e-06
+missed_severe,"R4 most suspicious cell, miss 5%",R3 predicted level,0.05408512925371833,0.08172195659136253,0.7354976093222627
+false_alarm,"R4 most suspicious cell, miss 5%",R3 predicted level,-0.33003644490447387,0.06362175905267231,0.6362175905267231

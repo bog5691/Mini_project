@@ -1,0 +1,15 @@
+metric,A,B,A-B,p,p (Holm)
+qwk,efficientnet_b0_coral_balanced,efficientnet_b0_coral,0.003240485292323673,0.8264918598584143,1.0
+macro_f1,efficientnet_b0_coral_balanced,efficientnet_b0_coral,0.029583413412250088,0.2542766429513211,1.0
+recall_level1,efficientnet_b0_coral_balanced,efficientnet_b0_coral,0.1796610169491525,0.014650456768434314,0.2051063947580804
+recall_level2,efficientnet_b0_coral_balanced,efficientnet_b0_coral,0.0852813852813853,0.2612749079302314,1.0
+binary_auc,efficientnet_b0_coral_balanced,efficientnet_b0_coral,-0.0016456275211483554,0.7651025747103466,1.0
+nll,efficientnet_b0_coral_balanced,efficientnet_b0_coral,-0.001386853280606822,0.9512027955749492,1.0
+set_size,efficientnet_b0_coral_balanced,efficientnet_b0_coral,0.031173876166242596,0.7631629552745554,1.0
+qwk,efficientnet_b0_coral_160,efficientnet_b0_coral,-0.00870879446679087,0.588321455614486,1.0
+macro_f1,efficientnet_b0_coral_160,efficientnet_b0_coral,0.0022951628294108906,0.9229105094183947,1.0
+recall_level1,efficientnet_b0_coral_160,efficientnet_b0_coral,0.049717514124293795,0.49550949208609707,1.0
+recall_level2,efficientnet_b0_coral_160,efficientnet_b0_coral,-0.006493506493506493,0.8873576404148482,1.0
+binary_auc,efficientnet_b0_coral_160,efficientnet_b0_coral,-0.007233959928997461,0.22766580491415525,1.0
+nll,efficientnet_b0_coral_160,efficientnet_b0_coral,0.00903736321325593,0.6751938683357678,1.0
+set_size,efficientnet_b0_coral_160,efficientnet_b0_coral,0.03778553253362415,0.7268517619696065,1.0

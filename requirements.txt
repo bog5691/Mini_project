@@ -1,0 +1,22 @@
+# Python 3.11. Direct dependencies only.
+# The exact versions tested on the laptop are in requirements-lock.txt.
+torch
+torchvision
+timm
+numpy
+pandas
+scikit-learn
+scipy
+albumentations
+opencv-python
+scikit-image
+grad-cam>=1.5     # PyPI name of the "pytorch-grad-cam" project (import: pytorch_grad_cam)
+matplotlib
+seaborn
+streamlit
+plotly
+pyyaml
+tqdm
+pytest
+pillow            # needed by the ELPV loader
+tabulate          # needed by pandas.DataFrame.to_markdown

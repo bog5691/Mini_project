@@ -32,18 +32,14 @@ def module_flag(results: CellResults, rule: str, cutoff: float | None = None) ->
     return bool(flags[rule]()[0])
 
 
-def count_text(count: int, what: str) -> str:
-    return f"{count} cell{'' if count == 1 else 's'} {what}"
-
-
-def reason(results: CellResults) -> str:
-    """Short explanation next to the module decision."""
-    severe = int((results.grades >= DEFECTIVE_FROM).sum())
-    return (
-        f"{count_text(severe, 'graded level 2 or 3')}, "
-        f"{count_text(int(results.uncertain.sum()), 'uncertain')}, "
-        f"highest probability of level 2 or 3: {results.severe_prob.max():.0%}"
-    )
+def key_figures(results: CellResults) -> dict[str, str]:
+    """The numbers shown next to the module decision."""
+    return {
+        "Cells graded": str(len(results.grades)),
+        "Graded level 2 or 3": str(int((results.grades >= DEFECTIVE_FROM).sum())),
+        "Uncertain cells": str(int(results.uncertain.sum())),
+        "Highest P(level 2 or 3)": f"{results.severe_prob.max():.0%}",
+    }
 
 
 def review_queue(results: CellResults, positions: np.ndarray) -> pd.DataFrame:
@@ -86,10 +82,10 @@ def annotate_module(
         y, x = (index // cols) * TILE, (index % cols) * TILE
         colour = _rgb(LEVEL_COLOURS[grade])
         cv2.rectangle(image, (x + 3, y + 3), (x + TILE - 4, y + TILE - 4), colour, 4)
+        if index == selected:  # replaces the coloured frame; the number keeps its colour
+            cv2.rectangle(image, (x + 3, y + 3), (x + TILE - 4, y + TILE - 4), (30, 120, 255), 8)
         _tag(image, str(grade), (x + 3, y + 3), colour, (0, 0, 0) if grade == 1 else (255,) * 3)
         if results.uncertain[index]:
             _tag(image, set_text(results.sets[index]), (x + TILE - 50, y + TILE - 29),
                  (255, 255, 255), (0, 0, 0))  # fmt: skip
-        if index == selected:
-            cv2.rectangle(image, (x, y), (x + TILE - 1, y + TILE - 1), (60, 160, 255), 3)
     return image

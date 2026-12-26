@@ -23,8 +23,8 @@ from uncertainpv.inference import Bundle, CellResults, load_bundle
 from uncertainpv.review import (
     LEVEL_COLOURS,
     annotate_module,
+    key_figures,
     module_flag,
-    reason,
     review_queue,
     set_text,
 )
@@ -37,6 +37,16 @@ RULES = {
     "R2": "R2: share of uncertain cells",
     "R3": "R3: any cell graded 2 or 3",
 }
+# Less empty space at the top, and slightly larger labels for a projector.
+STYLE = """<style>
+.block-container {padding: 4rem 2.5rem 2rem; max-width: 1500px;}
+.block-container h1 {font-size: 2.2rem; padding: 0;}
+.block-container h3 {font-size: 1.35rem; padding: 0.2rem 0;}
+[data-testid="stAlert"] p {font-size: 1.35rem;}
+[data-testid="stMetricLabel"] p {font-size: 0.95rem;}
+.level {display: inline-block; padding: 2px 8px; margin: 0 6px 4px 0; border-radius: 6px;
+        font-weight: 600; font-size: 0.85rem;}
+</style>"""
 
 
 @st.cache_resource(show_spinner="Loading the model ...")
@@ -137,6 +147,13 @@ def choose_rule(calibration: dict, alpha: str) -> tuple[str, float | None]:
     return rule, None
 
 
+def level_label(level: int) -> str:
+    """Coloured label such as "3 defective", in the colours of the module image."""
+    text = "#1c2733" if level == 1 else "white"
+    return (f'<span class="level" style="background:{LEVEL_COLOURS[level]};color:{text}">'
+            f"{level} {LEVEL_NAMES[level]}</span>")  # fmt: skip
+
+
 def probability_chart(probs: np.ndarray) -> go.Figure:
     names = [f"{level} {name}" for level, name in enumerate(LEVEL_NAMES)]
     figure = go.Figure(
@@ -144,17 +161,22 @@ def probability_chart(probs: np.ndarray) -> go.Figure:
                text=[f"{p:.0%}" for p in probs], textposition="outside", cliponaxis=False,
                hovertemplate="%{y}: %{x:.1%}<extra></extra>")
     )  # fmt: skip
-    figure.update_layout(height=210, margin={"l": 0, "r": 40, "t": 10, "b": 0}, bargap=0.35)
+    figure.update_layout(height=210, margin={"l": 0, "r": 45, "t": 10, "b": 0}, bargap=0.35,
+                         font={"size": 14, "color": "#1c2733"})  # fmt: skip
     figure.update_xaxes(range=[0, 1], visible=False)
-    figure.update_yaxes(autorange="reversed")
+    figure.update_yaxes(autorange="reversed", tickfont={"size": 14, "color": "#1c2733"})
     return figure
 
 
 def show_banner(results: CellResults, rule: str, cutoff: float | None) -> None:
+    """The decision, and the numbers behind it."""
     if module_flag(results, rule, cutoff):
-        st.error(f"**Needs human review.** {reason(results)}.", icon="🔴")
+        st.error("**Needs human review**", icon="🔴")
     else:
-        st.success(f"**Not flagged by this rule.** {reason(results)}.", icon="🟢")
+        st.success("**Not flagged by this rule**", icon="🟢")
+    figures = key_figures(results)
+    for column, (name, value) in zip(st.columns(len(figures)), figures.items()):
+        column.metric(name, value, border=True)
 
 
 def choose_cell(queue: pd.DataFrame, rows: int, cols: int) -> int:
@@ -168,10 +190,10 @@ def choose_cell(queue: pd.DataFrame, rows: int, cols: int) -> int:
 def show_cell(folder: str, cell: np.ndarray, results: CellResults, index: int) -> None:
     grade = int(results.grades[index])
     levels = set_text(results.sets[index])
-    st.markdown(f"**Level {grade}: {LEVEL_NAMES[grade]}**")
+    st.markdown(f"Predicted level: &nbsp;{level_label(grade)}", unsafe_allow_html=True)
     st.markdown(
-        f"Prediction set: **{levels}** &nbsp;·&nbsp; Entropy: **{results.entropy[index]:.2f}** "
-        "(0 = certain, 1.39 = no idea)"
+        f"Prediction set: **{levels}** &nbsp;·&nbsp; Entropy: **{results.entropy[index]:.2f}**",
+        help="The set lists the levels that are plausible. Entropy: 0 = certain, 1.39 = no idea.",
     )
     left, right = st.columns(2)
     left.image(cell, caption="Cell", width="stretch")
@@ -180,6 +202,22 @@ def show_cell(folder: str, cell: np.ndarray, results: CellResults, index: int) -
     right.image(overlay(cell, heat), caption=caption, width="stretch")
     st.plotly_chart(probability_chart(results.probs[index]), width="stretch",
                     config={"displayModeBar": False})  # fmt: skip
+
+
+def show_queue(queue: pd.DataFrame) -> None:
+    """The review list with readable headings. The CSV keeps the plain column names."""
+    names = {"row": "Row", "col": "Column", "predicted level": "Predicted level",
+             "set": "Prediction set", "expert level": "Expert level (truth)"}  # fmt: skip
+    columns = {key: st.column_config.Column(name, alignment="center")
+               for key, name in names.items()}  # fmt: skip
+    columns["entropy"] = st.column_config.NumberColumn(
+        "Entropy", format="%.2f", alignment="center"
+    )
+    columns["max prob"] = None  # hidden here, still in the CSV
+    columns["P(level 2 or 3)"] = st.column_config.ProgressColumn(
+        "P(level 2 or 3)", format="percent", min_value=0, max_value=1
+    )
+    st.dataframe(queue, width="stretch", hide_index=True, column_config=columns)
 
 
 def show_help() -> None:
@@ -202,11 +240,10 @@ def show_help() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="UncertainPV", page_icon="🔆", layout="wide")
-    st.title("UncertainPV: solar cell review")
-    st.caption(
-        "Decision-support tool trained on one public dataset (ELPV); "
-        "not validated for production use."
-    )
+    st.html(STYLE)
+    st.title("UncertainPV", anchor=False)
+    st.markdown("Finds damaged solar cells in electroluminescence images, and says when it is "
+                "not sure.")  # fmt: skip
     folder = choose_bundle()
     bundle = get_bundle(folder)
     try:
@@ -239,21 +276,25 @@ def main() -> None:
         ]
     show_banner(results, rule, cutoff)
 
-    left, right = st.columns([3, 2], gap="large")
-    with right:
-        st.subheader("Cell inspector")
+    left, right = st.columns([3, 2], gap="medium")
+    with right.container(border=True):
+        st.subheader("Selected cell", anchor=False)
         selected = choose_cell(queue, rows, cols)
         show_cell(folder, cells[selected], results, selected)
-    with left:
-        st.subheader("Module")
+    with left.container(border=True):
+        st.subheader("Module", anchor=False)
         st.image(annotate_module(cells, results, rows, cols, selected), width="stretch")
-        st.caption("Number = predicted level. White badge = uncertain, with the possible levels. "
-                   "Blue frame = cell in the inspector.")  # fmt: skip
+        st.markdown("".join(level_label(level) for level in range(4)), unsafe_allow_html=True)
+        st.caption("White badge: not sure, with the possible levels. Blue frame: selected cell.")
         show_help()
 
-    st.subheader("Cells to check first")
-    st.dataframe(queue, width="stretch", hide_index=True)
+    st.subheader("Cells to check first", anchor=False)
+    show_queue(queue)
     st.download_button("Download as CSV", queue.to_csv(index=False), "review_queue.csv", "text/csv")
+    st.caption(
+        "Decision-support tool trained on one public dataset (ELPV); "
+        "not validated for production use."
+    )
 
 
 main()

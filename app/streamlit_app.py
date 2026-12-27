@@ -37,16 +37,9 @@ RULES = {
     "R2": "R2: share of uncertain cells",
     "R3": "R3: any cell graded 2 or 3",
 }
-# Less empty space at the top, and slightly larger labels for a projector.
-STYLE = """<style>
-.block-container {padding: 4rem 2.5rem 2rem; max-width: 1500px;}
-.block-container h1 {font-size: 2.2rem; padding: 0;}
-.block-container h3 {font-size: 1.35rem; padding: 0.2rem 0;}
-[data-testid="stAlert"] p {font-size: 1.35rem;}
-[data-testid="stMetricLabel"] p {font-size: 0.95rem;}
-.level {display: inline-block; padding: 2px 8px; margin: 0 6px 4px 0; border-radius: 6px;
-        font-weight: 600; font-size: 0.85rem;}
-</style>"""
+STYLE = Path(__file__).with_name("style.css")
+# Header picture: a few glowing cells of a module, one of them with a crack.
+GLOW = ("#ffd493", "#ffc266", "#ffb547", "#ffcb7d")
 
 
 @st.cache_resource(show_spinner="Loading the model ...")
@@ -149,7 +142,7 @@ def choose_rule(calibration: dict, alpha: str) -> tuple[str, float | None]:
 
 def level_label(level: int) -> str:
     """Coloured label such as "3 defective", in the colours of the module image."""
-    text = "#1c2733" if level == 1 else "white"
+    text = "#15233a" if level in (1, 2) else "white"
     return (f'<span class="level" style="background:{LEVEL_COLOURS[level]};color:{text}">'
             f"{level} {LEVEL_NAMES[level]}</span>")  # fmt: skip
 
@@ -161,22 +154,61 @@ def probability_chart(probs: np.ndarray) -> go.Figure:
                text=[f"{p:.0%}" for p in probs], textposition="outside", cliponaxis=False,
                hovertemplate="%{y}: %{x:.1%}<extra></extra>")
     )  # fmt: skip
-    figure.update_layout(height=210, margin={"l": 0, "r": 45, "t": 10, "b": 0}, bargap=0.35,
-                         font={"size": 14, "color": "#1c2733"})  # fmt: skip
+    figure.update_layout(height=165, margin={"l": 0, "r": 45, "t": 0, "b": 0}, bargap=0.35,
+                         font={"size": 14, "color": "#15233a"},
+                         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")  # fmt: skip
     figure.update_xaxes(range=[0, 1], visible=False)
-    figure.update_yaxes(autorange="reversed", tickfont={"size": 14, "color": "#1c2733"})
+    figure.update_yaxes(autorange="reversed", tickfont={"size": 14, "color": "#15233a"})
     return figure
 
 
-def show_banner(results: CellResults, rule: str, cutoff: float | None) -> None:
-    """The decision, and the numbers behind it."""
+def show_header() -> None:
+    cells = "".join(
+        f'<rect x="{2 + 47 * (i % 4)}" y="{2 + 45 * (i // 4)}" width="43" height="41" rx="5" '
+        f'fill="{"#5a4630" if i == 6 else GLOW[i % 4]}"/>'
+        for i in range(8)
+    )
+    crack = '<path d="M101 52l12 10-5 8 17 14" fill="none" stroke="#0d1a2d" stroke-width="4"/>'
+    st.markdown(
+        '<div class="hero"><div><div class="hero-title">Uncertain<b>PV</b></div>'
+        '<div class="hero-text">Finds damaged solar cells in electroluminescence images, '
+        "and says when it is not sure.</div></div>"
+        f'<svg viewBox="0 0 190 92" aria-hidden="true">{cells}{crack}</svg></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def show_banner(results: CellResults, rule: str, cutoff: float | None, first: pd.Series) -> None:
+    """The decision, where to look first, and the numbers behind it."""
     if module_flag(results, rule, cutoff):
-        st.error("**Needs human review**", icon="🔴")
+        st.error(f"**Needs human review** Start with row {first['row']}, column {first['col']}.",
+                 icon=":material/warning:")  # fmt: skip
     else:
-        st.success("**Not flagged by this rule**", icon="🟢")
-    figures = key_figures(results)
-    for column, (name, value) in zip(st.columns(len(figures)), figures.items()):
-        column.metric(name, value, border=True)
+        st.success("**Not flagged by this rule** The list below shows which cells to check first.",
+                   icon=":material/check_circle:")  # fmt: skip
+    accents = ("#1f5fa8", LEVEL_COLOURS[2], "#ffb547", LEVEL_COLOURS[3])
+    cards = "".join(
+        f'<div class="figure" style="--accent:{accent}"><div class="figure-value">{value}</div>'
+        f'<div class="figure-name">{name}</div></div>'
+        for accent, (name, value) in zip(accents, key_figures(results).items())
+    )
+    st.markdown(f'<div class="figures">{cards}</div>', unsafe_allow_html=True)
+
+
+def show_levels(grades: np.ndarray) -> None:
+    """How many cells got each level, as a bar that is also the colour legend."""
+    counts = np.bincount(grades, minlength=len(LEVEL_NAMES))
+    bar = "".join(f'<div style="flex:{n};background:{colour}"></div>'
+                  for n, colour in zip(counts, LEVEL_COLOURS) if n)  # fmt: skip
+    legend = "".join(
+        f'<span><i class="dot" style="background:{colour}"></i><b>{n}</b> {name}</span>'
+        for n, colour, name in zip(counts, LEVEL_COLOURS, LEVEL_NAMES)
+    )
+    st.markdown(
+        f'<div class="levels">{bar}</div><div class="legend">{legend}</div><div class="note">'
+        "White badge: not sure, with the possible levels. Blue frame: selected cell.</div>",
+        unsafe_allow_html=True,
+    )
 
 
 def choose_cell(queue: pd.DataFrame, rows: int, cols: int) -> int:
@@ -241,9 +273,7 @@ def show_help() -> None:
 def main() -> None:
     st.set_page_config(page_title="UncertainPV", page_icon="🔆", layout="wide")
     st.html(STYLE)
-    st.title("UncertainPV", anchor=False)
-    st.markdown("Finds damaged solar cells in electroluminescence images, and says when it is "
-                "not sure.")  # fmt: skip
+    show_header()
     folder = choose_bundle()
     bundle = get_bundle(folder)
     try:
@@ -274,18 +304,18 @@ def main() -> None:
         queue["expert level"] = [
             truth[(r - 1) * cols + (c - 1)] for r, c in zip(queue["row"], queue["col"])
         ]
-    show_banner(results, rule, cutoff)
+    show_banner(results, rule, cutoff, queue.iloc[0])
 
     left, right = st.columns([3, 2], gap="medium")
-    with right.container(border=True):
+    with right.container(key="cell"):
         st.subheader("Selected cell", anchor=False)
         selected = choose_cell(queue, rows, cols)
         show_cell(folder, cells[selected], results, selected)
-    with left.container(border=True):
+    with left.container(key="module"):
         st.subheader("Module", anchor=False)
         st.image(annotate_module(cells, results, rows, cols, selected), width="stretch")
-        st.markdown("".join(level_label(level) for level in range(4)), unsafe_allow_html=True)
-        st.caption("White badge: not sure, with the possible levels. Blue frame: selected cell.")
+        show_levels(results.grades)
+    with left:
         show_help()
 
     st.subheader("Cells to check first", anchor=False)
